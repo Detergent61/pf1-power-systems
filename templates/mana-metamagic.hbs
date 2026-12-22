@@ -1,0 +1,20 @@
+<div class="pps-mana-metamagic">
+  <input type="hidden" name="pps.manaMetamagic" value="[]">
+  <input type="hidden" name="pps.manaMetamagicFeatures" value="{}">
+  <div class="pps-metamagic-preview"><strong>Metamagic Preview</strong><div data-mana-selected-summary></div><div data-mana-options-summary></div><div data-mana-summary>Mana cost: <span data-mana-total>0</span></div></div>
+  <div class="form-group stacked" data-mana-feature-group><strong>{{localize "NAS.metamagic.preview.modifiersTitle"}}</strong>{{#each features}}<label class="checkbox"><input type="checkbox" data-mana-feature="{{id}}" {{checked selected}}> {{label}}</label>{{/each}}</div>
+  <div class="pps-metamagic-rows">
+  {{#each rows}}
+  <div class="form-group" data-mana-key="{{key}}">
+    <label class="checkbox"><input type="checkbox" data-mana-selected {{checked selected}}> {{name}} {{#if owned}}<span class="pps-metamagic-known" data-tooltip="Owned metamagic feat. Mana cost is halved, rounded up (minimum 1).">(Feat)</span>{{/if}}</label>
+    <div class="form-fields">
+      <input type="hidden" data-mana-resource value="{{resource}}">
+      <div class="pps-metamagic-payment" role="radiogroup" aria-label="{{name}} resource">
+        <span class="pps-metamagic-sources" data-mana-sources><label class="checkbox" data-mana-slot-placeholder data-tooltip="No feat"><input type="radio" name="pps.metamagicResource.{{key}}" value="slot" disabled> Slot</label></span>
+        <label class="checkbox"><input type="radio" name="pps.metamagicResource.{{key}}" value="mana" data-mana-pay="mana" checked><span data-mana-label>Mana</span></label>
+      </div>
+    </div>
+  </div>
+  {{/each}}
+  </div>
+</div>

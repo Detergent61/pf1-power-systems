@@ -1,0 +1,99 @@
+<section class="pps-resource-manager">
+  <header class="pps-resource-toolbar">
+    <button type="button" data-action="alphabetize"><i class="fa-solid fa-arrow-down-a-z" inert></i> Sort A-Z</button>
+    <button type="button" data-action="exportPools"><i class="fa-solid fa-file-export" inert></i> Export</button>
+    <button type="button" data-action="importPools"><i class="fa-solid fa-file-import" inert></i> Import</button>
+    <input type="file" accept=".json,application/json" data-resource-import aria-label="Import Power Pools file" hidden>
+  </header>
+  {{#if unavailable}}
+  <p class="hint"><i class="fa-solid fa-link-slash" inert></i> Unavailable default Powers ({{unavailable}}) will stay linked. You can still use these pools.</p>
+  {{/if}}
+  <div class="pps-resource-layout">
+    <ol class="pps-resource-list" aria-label="Power Pools">
+      {{#each resources}}
+      <li class="{{#if selected}}active{{/if}}" data-resource-id="{{id}}">
+        <button type="button" data-action="selectPool" aria-pressed="{{#if selected}}true{{else}}false{{/if}}" title="{{name}}">
+          <span>{{name}}</span>
+          {{#if unavailable}}<i class="fa-solid fa-link-slash" data-tooltip="Unavailable default Powers ({{unavailable}})"></i>{{/if}}
+        </button>
+        <button type="button" class="icon fa-solid fa-chevron-up" data-action="moveUp" aria-label="Move {{name}} up" data-tooltip="Move up" {{#unless canMoveUp}}disabled{{/unless}}></button>
+        <button type="button" class="icon fa-solid fa-chevron-down" data-action="moveDown" aria-label="Move {{name}} down" data-tooltip="Move down" {{#unless canMoveDown}}disabled{{/unless}}></button>
+      </li>
+      {{/each}}
+    </ol>
+    {{#with selected}}
+    <section class="pps-resource-body standard-form" data-resource-id="{{id}}">
+      <fieldset>
+        <legend>Pool Defaults</legend>
+        <div class="pps-pool-identity">
+          <button type="button" class="plain" data-action="pickImage" aria-label="Choose pool image" data-tooltip="Choose pool image">
+            <img src="{{imagePreview}}" alt="{{name}}">
+          </button>
+          <div>
+            <div class="form-group">
+              <label>Name</label>
+              <div class="form-fields"><input type="text" data-field="name" aria-label="Name" value="{{name}}"></div>
+            </div>
+            <div class="form-group">
+              <label>Pool Image</label>
+              <div class="form-fields">
+                <file-picker type="image" name="img" data-field="img" aria-label="Pool image" value="{{img}}" placeholder="Default pool image"></file-picker>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Maximum Pool</label>
+          <div class="form-fields"><input type="text" class="formula" data-field="maximum" aria-label="Maximum Pool" value="{{maximum}}"></div>
+        </div>
+        <div class="form-group">
+          <label class="checkbox"><input type="checkbox" data-field="showUniquePowers" {{checked showUniquePowers}}> Show Esoteric Powers</label>
+          <label class="checkbox"><input type="checkbox" data-field="showEsotericPowers" {{checked showEsotericPowers}}> Show Exceptional Powers</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Description</legend>
+        <prose-mirror name="description" value="{{description}}" toggled>{{{preview}}}</prose-mirror>
+      </fieldset>
+      {{#each ruleGroups}}
+      <fieldset>
+        <legend>{{label}}</legend>
+        <div class="pps-preset-rule">
+          <strong>Timing</strong><strong>Rule</strong><strong>Amount</strong>
+          <button type="button" class="icon fa-solid fa-plus" data-action="addRule" data-kind="{{key}}" aria-label="Add {{label}} rule" data-tooltip="Add {{label}} rule"></button>
+        </div>
+        {{#each rules}}
+        <div class="pps-preset-rule" data-kind="{{../key}}" data-rule-id="{{id}}">
+          <select data-resource-rule-field="timing" aria-label="{{../label}} timing">{{selectOptions @root.timings selected=timing}}</select>
+          <select data-resource-rule-field="operation" aria-label="{{../label}} rule">{{selectOptions @root.operations selected=operation}}</select>
+          <input type="text" class="formula" data-resource-rule-field="formula" value="{{formula}}" aria-label="{{../label}} amount">
+          <button type="button" class="icon fa-solid fa-trash" data-action="removeRule" aria-label="Remove {{../label}} rule" data-tooltip="Remove rule"></button>
+        </div>
+        {{else}}<p class="hint">No {{label}} rules.</p>{{/each}}
+      </fieldset>
+      {{/each}}
+      <fieldset>
+        <legend>Default Powers</legend>
+        <p class="hint">Drag a Power here from the Items directory or a compendium.</p>
+        {{#each powers}}
+        <div class="pps-default-power" data-power-uuid="{{uuid}}">
+          {{#if unavailable}}
+          <span class="hint"><i class="fa-solid fa-link-slash" inert></i> {{uuid}}</span>
+          {{else}}
+          <a class="content-link" data-uuid="{{uuid}}"><i class="fa-solid fa-suitcase" inert></i> {{name}}</a>
+          {{/if}}
+          <button type="button" class="icon fa-solid fa-xmark" data-action="removePower" aria-label="Remove {{uuid}}" data-tooltip="Remove link"></button>
+        </div>
+        {{/each}}
+      </fieldset>
+      <button type="button" data-action="removePool"><i class="fa-solid fa-trash" inert></i> Remove Power Pool</button>
+    </section>
+    {{else}}
+    <p class="hint">Add a Power Pool or import your Power Pools JSON file to get started.</p>
+    {{/with}}
+  </div>
+  <footer class="form-footer">
+    <button type="button" data-action="addPool"><i class="fa-solid fa-plus" inert></i> Add Power Pool</button>
+    <button type="submit"><i class="fa-solid fa-save" inert></i> Save Power Pools</button>
+  </footer>
+</section>

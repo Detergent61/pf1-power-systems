@@ -1,0 +1,114 @@
+<section class="tab spells pps-tab {{tabClass}}" data-group="primary" data-tab="power-systems">
+  <nav class="sheet-navigation tabs spellcasting-profiles">
+    <a class="item active" aria-current="true">
+      <span class="label">{{#if pool}}{{resourceName}}{{else}}Powers{{/if}}</span>
+      {{#if pool}}<span class="caster-level">{{powerLevel}}</span>{{/if}}
+    </a>
+  </nav>
+
+  <section class="spellcasting-profile flexcol">
+    {{#if pool}}
+    <header class="summary">
+      <div class="info-box pps-resource">
+        <h5>Pool Points</h5>
+        <div class="value pps-points">
+          {{#if editable}}
+          <a data-pps-action="empty" role="button" aria-label="Empty pool" data-tooltip="Empty pool"><i class="fa-solid fa-battery-empty" inert></i></a>
+          <a data-pps-action="subtract" role="button" aria-label="Spend one point" data-tooltip="Spend one point"><i class="fa-solid fa-minus" inert></i></a>
+          {{/if}}
+          <span class="text-box allow-relative{{#unless editable}} readonly{{/unless}}" {{#if editable}}data-pps-value data-for="item.{{pool.id}}"{{/if}} data-dtype="Number" data-min="0" data-max="{{maximum}}" data-tooltip="Current points">{{value}}</span>
+          <span class="sep">/</span><span data-tooltip="Maximum points">{{maximum}}</span>
+          {{#if editable}}
+          <a data-pps-action="add" role="button" aria-label="Restore one point" data-tooltip="Restore one point"><i class="fa-solid fa-plus" inert></i></a>
+          <a data-pps-action="fill" role="button" aria-label="Fill pool" data-tooltip="Fill pool"><i class="fa-solid fa-battery-full" inert></i></a>
+          {{/if}}
+        </div>
+      </div>
+      <div class="info-box">
+        <h5>Power Ability</h5>
+        <span class="value">{{abilityName}}</span>
+      </div>
+      <div class="info-box" data-tooltip="10 + half Hit Dice (rounded down) + {{abilityName}} modifier">
+        <h5>Save DC</h5>
+        <span class="value">{{dc}}</span>
+      </div>
+      <div class="info-box" {{#if play}}data-pps-action="power-level" role="button" data-tooltip="Power Level Check"{{/if}}>
+        <h5 {{#if play}}class="rollable"{{/if}}>Power Level</h5>
+        <span class="value">{{numberFormat powerLevel sign=true decimals=0}}</span>
+      </div>
+      {{#if edit}}
+      <div class="controls">
+        <a data-pps-action="configure" role="button" data-tooltip="Edit Power Profile" aria-label="Edit Power Profile"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+      </div>
+      {{/if}}
+    </header>
+    {{#if error}}<div class="notification-box error">{{error}}</div>{{/if}}
+    {{#if (or poolDescription description)}}
+    <section class="pps-description">
+      {{#if poolDescription}}<h4>{{poolBaseName}}</h4>{{{poolDescription}}}{{/if}}
+      {{#if description}}<h4>{{variantName}}</h4>{{{description}}}{{/if}}
+    </section>
+    {{/if}}
+    {{else}}
+      {{#if edit}}<button type="button" data-pps-action="create-pool"><i class="fa-solid fa-plus" inert></i> Create Power Pool</button>
+      {{else}}<p class="hint">No Power Pool configured.{{#if editable}} Switch to Edit to create one.{{/if}}</p>{{/if}}
+    {{/if}}
+
+    {{> "systems/pf1/templates/actors/parts/actor-item-nav-filters.hbs" category="power-systems" sections=powerGroups}}
+
+    <ol class="item-groups-list pps-abilities">
+      {{#each powerGroups}}
+      {{#unless _hidden}}
+      <ol class="item-list" data-list="power-system-abilities-{{id}}" data-type="pf1-power-systems.ability" data-power-category="{{id}}">
+        <li class="flexrow item-list-header level-header">
+          <div class="item-name"><h3>{{label}}</h3></div>
+          <div class="item-detail spell-uses" data-tooltip="Uses left / Maximum uses">Uses</div>
+          <div class="item-detail pps-cost" data-tooltip="Cost"><i class="fa-solid fa-bolt" inert></i></div>
+          <div class="item-detail item-actions"><i class="pf-icon pf-gears" data-tooltip="PF1.Action.many"></i></div>
+          <div class="item-detail spell-activation"><i class="pf-icon pf-hourglass" data-tooltip="PF1.ActivationTime"></i></div>
+          <div class="item-detail spell-components"><i class="pf-icon pf-expense" data-tooltip="PF1.SpellComponents.Short"></i></div>
+          <div class="item-detail spell-school"><i class="pf-icon pf-spell-book" data-tooltip="Classification"></i></div>
+          {{#if @root.edit}}
+          <div class="item-controls">
+            <a class="item-control item-create" data-pps-action="create-ability" data-category="{{id}}" role="button" aria-label="Create {{label}}" data-tooltip="Create {{label}}"><i class="fa-solid fa-plus" inert></i></a>
+            <a data-pps-action="browse-abilities" role="button" aria-label="Browse {{label}}" data-tooltip="Browse Powers"><i class="fa-solid fa-search" inert></i></a>
+          </div>
+          {{/if}}
+        </li>
+        {{#each items}}
+        <li class="item flexrow draggable{{#unless enabled}} disabled{{/unless}}" data-item-id="{{id}}">
+          <div class="item-image" data-action="displayItemCard" style='background-image: url("{{img}}")' data-tooltip="PF1.DisplayInChat"></div>
+          <div class="item-name" data-action="toggleItemSummary" data-tooltip-extended="power.{{id}}"><h4>{{name}}</h4></div>
+          <div class="item-detail spell-uses flexrow">
+            {{#if atWill}}<i class="fa-solid fa-infinity" data-tooltip="PF1.SpellPrepAtWill" aria-label="{{localize 'PF1.SpellPrepAtWill'}}"></i>{{else}}
+            <div data-tooltip="Uses left"><span class="text-box allow-relative{{#unless @root.editable}} readonly{{/unless}}" {{#if @root.editable}}data-pps-value data-for="item.{{id}}"{{/if}} data-dtype="Number" data-min="0" data-max="{{cooldown.max}}" aria-label="Uses left for {{name}}">{{cooldownUses}}</span></div>
+            <span class="sep"> / </span>
+            <div data-tooltip="Maximum uses">{{cooldown.max}}</div>
+            {{/if}}
+          </div>
+          <div class="item-detail pps-cost" data-tooltip="Cost: {{cost}}{{#if @root.pool}} {{@root.resourceName}}{{/if}}"><span>{{cost}}</span></div>
+          <div class="item-detail item-actions">
+            {{#if hasAction}}
+            <div class="item-action">
+              <a class="item-control item-action action roll{{#unless (and enabled @root.play)}} disabled{{/unless}}" {{#if (and enabled @root.play)}}data-action="useItem"{{/if}} data-tooltip="Use power" aria-label="Use {{name}}"><i class="fa-solid fa-dice-d20" inert></i></a>
+            </div>
+            {{/if}}
+          </div>
+          <div class="item-detail spell-activation"><span>{{labels.activation}}</span></div>
+          <div class="item-detail spell-components" data-tooltip="{{labels.components}}"><span>{{labels.components}}</span></div>
+          <div class="item-detail spell-school" data-tooltip="{{labels.classification}}"><span>{{labels.classificationShort}}</span></div>
+          {{#if @root.edit}}
+          <div class="item-controls">
+            <a class="item-control item-edit" data-action="editItem" data-tooltip="PF1.Edit.Item" aria-label="Edit {{name}}"><i class="fa-solid fa-edit fa-fw" inert></i></a>
+            <a class="item-control item-duplicate" data-action="dupeItem" data-tooltip="PF1.Duplicate.Item" aria-label="Duplicate {{name}}"><i class="fa-solid fa-copy fa-fw" inert></i></a>
+            <a class="item-control item-delete" data-action="deleteItem" data-tooltip="PF1.Delete.Item.Verb" aria-label="Delete {{name}}"><i class="fa-solid fa-trash fa-fw" inert></i></a>
+          </div>
+          {{/if}}
+        </li>
+        {{/each}}
+      </ol>
+      {{/unless}}
+      {{/each}}
+    </ol>
+  </section>
+</section>

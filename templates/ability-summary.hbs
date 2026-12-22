@@ -1,0 +1,22 @@
+<div class="spell-description pps-ability-summary">
+  <p class="pps-power-details">
+    {{#if (or summary.powerPool system.technique)}}{{#if summary.powerPool}}<span class="pps-pool-definition"><strong>Power Pool</strong>&nbsp;{{summary.powerPool}}</span>{{#if system.technique}}; {{/if}}{{/if}}{{#if system.technique}}<span class="pps-technique"><strong>Technique</strong>&nbsp;{{system.technique}}</span>{{/if}}<br>{{/if}}
+    <strong>Type</strong>&nbsp;{{summary.type}}{{#if summary.classifications}}; <strong>Classification</strong>&nbsp;{{summary.classifications}}{{/if}}{{#if labels.descriptors}}; <strong>{{localize "PF1.DescriptorPlural"}}</strong>&nbsp;{{labels.descriptors}}{{/if}}{{#if (or summary.awakening system.prerequisites)}}<br>{{/if}}
+    {{#if summary.awakening}}<span class="pps-awakening"><strong>Awakening</strong>&nbsp;{{summary.awakening}}</span>{{/if}}{{#if system.prerequisites}}{{#if summary.awakening}}; {{/if}}<strong>Prerequisites</strong>&nbsp;<span class="pps-prerequisites-text">{{#if prerequisitesHTML}}{{{prerequisitesHTML}}}{{else}}{{system.prerequisites}}{{/if}}</span>{{/if}}
+  </p>
+  {{#if summary.useDetails}}
+  <p>
+    {{#if labels.activation}}<strong>Activation Time</strong>&nbsp;{{{labels.activation}}}<br>{{/if}}
+    {{#if summary.showCost}}<strong>Cost</strong>&nbsp;{{defaultChargeFormula}}{{#if summary.costResource}} {{summary.costResource}}{{/if}}{{#if summary.costPerAttack}} (per attack){{/if}}<br>{{/if}}
+    {{#if summary.components}}<strong>{{localize "PF1.Components"}}</strong>&nbsp;{{summary.components}}<br>{{/if}}
+  </p>
+  {{/if}}
+  <p>
+    {{#if labels.range}}<strong>{{localize "PF1.Range"}}</strong>&nbsp;{{{labels.range}}}<br>{{/if}}
+    {{#if labels.area}}<strong>{{localize "PF1.Area"}}</strong>&nbsp;{{{labels.area}}}<br>{{/if}}
+    {{#if labels.targets}}<strong>{{localize "PF1.Targets"}}</strong>&nbsp;{{{labels.targets}}}<br>{{/if}}
+    {{#if labels.effect}}<strong>{{localize "PF1.Effect"}}</strong>&nbsp;{{{labels.effect}}}<br>{{/if}}
+    {{#if labels.duration}}<strong>{{localize "PF1.Duration"}}</strong>&nbsp;<span{{#if labels.durationFormula}} data-tooltip="{{labels.durationFormula}}"{{/if}}>{{{labels.duration}}}</span><br>{{/if}}
+    {{#if summary.showSavingThrow}}<strong>{{localize "PF1.SavingThrow"}}</strong>&nbsp;{{{labels.savingThrow}}}<br>{{/if}}
+  </p>
+</div>

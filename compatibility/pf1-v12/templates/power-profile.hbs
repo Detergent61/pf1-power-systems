@@ -1,0 +1,74 @@
+<section class="main-content" data-tooltip-class="pf1">
+  <header class="sheet-header">
+    <img src="{{poolImage}}" class="profile" alt="{{poolBaseName}}">
+    <div class="details flexcol">
+      <h1 class="item-name">{{resourceName}}</h1>
+      <ul class="summary"><li class="identifier"><label>Identifier</label> {{settings.resource}}</li></ul>
+    </div>
+  </header>
+
+  <section class="info">
+    <div class="info-box"><h5>Pool Points</h5><span class="value">{{value}} / {{maximum}}</span></div>
+    <div class="info-box"><h5>Power Ability</h5><span class="value">{{abilityName}}</span></div>
+    <div class="info-box"><h5>Save DC</h5><span class="value">{{dc}}</span></div>
+    <div class="info-box"><h5>Power Level</h5><span class="value">{{numberFormat powerLevel sign=true decimals=0}}</span></div>
+  </section>
+
+  <section class="content">
+    {{#if error}}<div class="notification-box error">{{error}}</div>{{/if}}
+    <fieldset>
+      <div class="form-group">
+        <label>Power Pool</label>
+        <div class="form-fields"><select data-pps-field="resource" aria-label="Power Pool">{{selectOptions resources selected=settings.resource}}</select></div>
+      </div>
+      <div class="form-group">
+        <label>Power Ability</label>
+        <div class="form-fields"><select data-pps-field="ability" aria-label="Power Ability">{{selectOptions powerAbilities selected=settings.ability}}</select></div>
+      </div>
+      <div class="form-group">
+        <label>Maximum Pool</label>
+        <div class="form-fields"><input type="text" class="formula" data-pps-field="maximum" aria-label="Maximum Pool" value="{{pool.system.uses.maxFormula}}"></div>
+      </div>
+      <div class="form-group">
+        <label>Variant</label>
+        <div class="form-fields"><input type="text" data-pps-field="variant" aria-label="Variant" value="{{settings.variant}}" placeholder="Optional custom name"></div>
+      </div>
+      {{#if variantName}}
+      <label>Variant Description</label>
+      <prose-mirror name="variantDescription" data-pps-field="description" value="{{descriptionSource}}" toggled>{{{description}}}</prose-mirror>
+      {{/if}}
+      {{#if hasDefaults}}
+      <div class="form-group">
+        <label>Default Powers</label>
+        <div class="form-fields"><button type="button" data-action="grantMissing" data-tooltip="Check the original sources and grant only missing Powers"><i class="fa-solid fa-rotate" inert></i> Grant Missing Powers</button></div>
+      </div>
+      {{/if}}
+    </fieldset>
+    <fieldset>
+      <legend>Options</legend>
+      <div class="form-group"><label>Show Esoteric Powers</label><div class="form-fields"><input type="checkbox" data-pps-field="uniquePowers" aria-label="Show Esoteric Powers" {{checked showUniquePowers}}></div></div>
+      <div class="form-group"><label>Show Exceptional Powers</label><div class="form-fields"><input type="checkbox" data-pps-field="esotericPowers" aria-label="Show Exceptional Powers" {{checked showEsotericPowers}}></div></div>
+    </fieldset>
+    {{#each ruleGroups}}
+    <fieldset class="pps-rule-group">
+      <legend>{{label}}</legend>
+      <div class="pps-rule-row">
+        <strong>Timing</strong><strong>Rule</strong><strong>Amount</strong>
+        <a data-action="addRule" data-kind="{{key}}" role="button" aria-label="Add {{label}} rule" data-tooltip="Add {{label}} rule"><i class="fa-solid fa-plus" inert></i></a>
+      </div>
+      {{#each rules}}
+      <div class="pps-rule-row" data-kind="{{../key}}" data-rule-id="{{id}}">
+        <select data-pps-rule-field="timing" aria-label="{{../label}} timing">{{selectOptions @root.timings selected=timing}}</select>
+        <select data-pps-rule-field="operation" aria-label="{{../label}} rule">{{selectOptions @root.operations selected=operation}}</select>
+        <input type="text" class="formula" data-pps-rule-field="formula" value="{{formula}}" aria-label="{{../label}} amount">
+        <div class="pps-rule-controls">
+          <a data-action="runRule" role="button" aria-label="Apply {{../label}} rule" data-tooltip="Apply now"><i class="fa-solid fa-play" inert></i></a>
+          <a data-action="removeRule" role="button" aria-label="Remove {{../label}} rule" data-tooltip="Remove rule"><i class="fa-solid fa-trash" inert></i></a>
+        </div>
+      </div>
+      {{else}}<p class="hint">No {{label}} rules.</p>{{/each}}
+    </fieldset>
+    {{/each}}
+    <button type="button" data-action="deletePool"><i class="fa-solid fa-trash" inert></i> Delete Power Pool</button>
+  </section>
+</section>

@@ -1,0 +1,113 @@
+<section class="tab details {{tabs.primary.details.cssClass}}" data-group="primary" data-tab="details">
+  {{> "systems/pf1/templates/items/parts/item-actions.hbs" isSpell=true}}
+  {{> "systems/pf1/templates/items/parts/spell-descriptors.hbs"}}
+
+  <h3 class="form-header">Power Details</h3>
+  <div class="form-group input-select pps-pool-definition-group">
+    <label>Power Pool</label>
+    <div class="form-fields">
+      <select name="system.powerPool" aria-label="Power Pool"><option value="">None</option>{{selectOptions powerPools selected=system.powerPool}}</select>
+      <input type="text" name="system.powerPoolVariant" value="{{system.powerPoolVariant}}" placeholder="Variant (optional)" aria-label="Pool variant">
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Category</label>
+    <div class="form-fields">
+      <select name="system.powerCategory">{{selectOptions powerCategories selected=system.powerCategory}}</select>
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Type</label>
+    <div class="form-fields">
+      <select name="system.abilityType">{{selectOptions abilityTypes selected=system.abilityType}}</select>
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Technique</label>
+    <div class="form-fields">
+      <input type="text" name="system.technique" value="{{system.technique}}" placeholder="Blood Style, Plane Expansion" data-tooltip="Separate multiple techniques with commas.">
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Awakening</label>
+    <div class="form-fields">
+      <select name="system.awakening" {{disabled isCommonPower}}>{{selectOptions awakenings selected=system.awakening}}</select>
+    </div>
+  </div>
+  <div class="form-group pps-prerequisites-group"><label>Prerequisites</label><div class="form-fields pps-prerequisites-fields">
+    <div class="pps-prerequisites-display">{{{prerequisitesHTML}}}</div>
+    <textarea class="pps-prerequisites" name="system.prerequisites" rows="2" hidden>{{system.prerequisites}}</textarea>
+    {{#if editable}}<button type="button" class="pps-prerequisites-edit" aria-label="Edit prerequisites" aria-expanded="false" data-tooltip="PF1.Edit"><i class="fa-solid fa-edit" inert></i></button>{{/if}}
+  </div></div>
+  <div class="form-group"><label>Linked Equipment</label>
+    <div class="form-fields"><div class="pps-equipment-link">
+      {{#if linkedEquipment}}
+        {{#if linkedEquipment.missing}}<span class="pps-equipment-name">{{linkedEquipment.name}}</span>
+        {{else}}<a class="pps-equipment-name pps-equipment-open" data-tooltip="{{linkedEquipment.name}}">{{linkedEquipment.name}}</a>{{/if}}
+        {{#if editable}}<a class="pps-equipment-remove" role="button" aria-label="Remove linked equipment" data-tooltip="Remove link"><i class="fa-solid fa-link-slash" inert></i></a>{{/if}}
+      {{else}}<span class="pps-equipment-name">{{#if embedded}}Drop equipment here{{else}}Add to a character to link equipment{{/if}}</span>{{/if}}
+    </div></div>
+  </div>
+
+  <h3 class="form-header">Classification</h3>
+  <div class="spell-misc form-group stacked">
+    {{#each classifications}}
+    <label class="checkbox"><input type="checkbox" name="pps.classifications.{{key}}" {{checked selected}}> {{label}}</label>
+    {{/each}}
+  </div>
+
+  <h3 class="form-header">{{localize "PF1.SpellComponents.Short"}}</h3>
+  <div class="spell-components form-group stacked">
+    {{#each components}}
+    <label class="checkbox"><input type="checkbox" name="system.components.{{key}}.required" {{checked required}}> {{label}}</label>
+    {{/each}}
+  </div>
+  {{#each components}}
+  {{#if required}}
+  <div class="form-group">
+    <label>{{label}}</label>
+    <div class="form-fields"><input type="text" name="system.components.{{key}}.description" value="{{description}}" placeholder="Optional requirement or description"></div>
+  </div>
+  {{/if}}
+  {{/each}}
+
+  <h3 class="form-header">{{localize "PF1.Preparation"}}</h3>
+  <div class="form-group charge-cost" data-tooltip="Enter a formula, a range such as 1 to 9, or alternatives such as 4 or 6.">
+    <label>Cost</label>
+    <div class="form-fields">
+      <input class="formula roll" type="text" name="system.uses.cost" value="{{powerCostFormula}}" placeholder="0">
+    </div>
+  </div>
+  <div class="form-group stacked">
+    <label class="checkbox">
+      <input type="checkbox" name="system.cooldown.atWill" {{checked isAtWill}}> {{localize "PF1.SpellPrepAtWill"}}
+    </label>
+  </div>
+  {{#unless isAtWill}}
+  <div class="form-group">
+    <div class="form-fields">
+      <label>Uses Left</label>
+      <div class="form-fields">
+        <input type="number" name="system.cooldown.value" value="{{system.cooldown.value}}" min="0" max="{{system.cooldown.max}}" step="1" placeholder="0">
+      </div>
+    </div>
+    <div class="form-fields">
+      <label>Prepared Uses</label>
+      <div class="form-fields">
+        <input type="number" name="system.cooldown.max" value="{{system.cooldown.max}}" min="0" step="1" placeholder="0">
+      </div>
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Recovery</label>
+    <div class="form-fields">
+      <select name="system.cooldown.per">{{selectOptions cooldownPeriods selected=system.cooldown.per}}</select>
+    </div>
+  </div>
+  {{/unless}}
+
+  <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+  {{> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+  {{> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+  {{> "systems/pf1/templates/items/parts/item-class-link.hbs"}}
+</section>

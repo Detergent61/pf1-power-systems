@@ -1,0 +1,11 @@
+{
+  "name": "pf1-power-systems",
+  "version": "0.16.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:v12": "node --test tests/v12-*.test.mjs",
+    "reference:v12": "node tools/reference-pf1-v12.mjs"
+  }
+}

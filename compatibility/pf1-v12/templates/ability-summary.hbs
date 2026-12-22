@@ -1,0 +1,29 @@
+<header class="statistics spell pps-ability-summary">
+  <div class="type">
+    {{#if summary.powerPool}}<div class="detail"><label>Power Pool</label> <span class="value">{{summary.powerPool}}</span></div>{{/if}}
+    {{#if system.technique}}<div class="detail"><label>Technique</label> <span class="value">{{system.technique}}</span></div>{{/if}}
+    <div class="detail"><label>Type</label> <span class="value">{{summary.type}}</span>{{#if labels.descriptors}} <span class="descriptors">{{labels.descriptors}}</span>{{/if}}</div>
+    {{#if summary.classifications}}<div class="detail"><label>Classification</label> <span class="value">{{summary.classifications}}</span></div>{{/if}}
+    {{#if summary.awakening}}<div class="detail"><label>Awakening</label> <span class="value">{{summary.awakening}}</span></div>{{/if}}
+    {{#if system.prerequisites}}<div class="detail"><label>Prerequisites</label> <span class="value pps-prerequisites-text">{{system.prerequisites}}</span></div>{{/if}}
+  </div>
+  {{#if summary.useDetails}}
+  <div class="casting">
+    {{#if labels.activation}}<label>Activation Time</label> <span>{{{labels.activation}}}</span><br>{{/if}}
+    {{#if summary.showCost}}<label>Cost</label> <span>{{defaultChargeFormula}}{{#if summary.costResource}} {{summary.costResource}}{{/if}}{{#if summary.costPerAttack}} (per attack){{/if}}</span><br>{{/if}}
+    {{#if summary.components}}<label>{{localize "PF1.SpellComponents.Short"}}</label> <span>{{summary.components}}</span>{{/if}}
+  </div>
+  {{/if}}
+  <div class="effects">
+    {{#if labels.range}}<label>{{localize "PF1.Range.Label"}}</label> <span class="value">{{{labels.range}}}</span><br>{{/if}}
+    {{#if labels.targets}}<label>{{localize "PF1.Target.one"}}</label> <span class="value">{{{labels.targets}}}</span><br>{{/if}}
+    {{#if labels.area}}<label>{{localize "PF1.Area.Label"}}</label> <span class="value">{{{labels.area}}}</span><br>{{/if}}
+    {{#if labels.effect}}<label>{{localize "PF1.Effect.one"}}</label> <span class="value">{{{labels.effect}}}</span><br>{{/if}}
+    {{#if labels.duration}}<label>{{localize "PF1.Duration"}}</label> <span class="value"{{#if labels.durationFormula}} data-tooltip aria-label="{{localize "PF1.Formula"}}: {{labels.durationFormula}}"{{/if}}>{{{labels.duration}}}</span><br>{{/if}}
+    {{#if summary.showSavingThrow}}
+    <div class="resist">
+      <div class="detail"><label>{{localize "PF1.SavingThrow.one"}}</label> <span class="value">{{{labels.savingThrow}}}</span></div>
+    </div>
+    {{/if}}
+  </div>
+</header>

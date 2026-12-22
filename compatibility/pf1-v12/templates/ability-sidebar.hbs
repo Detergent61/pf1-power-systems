@@ -1,0 +1,35 @@
+<section class="sidebar">
+  <header>
+    <h3 class="item-type">{{itemType}}</h3>
+    <h4 class="level">{{categoryLabel}}{{#if (and (not isCommonPower) (ne system.awakening "none"))}} &middot; {{system.awakening}}{{/if}}</h4>
+    <h4 class="school">{{assignedPool}}{{#if labels.abilityType}} {{#if assignedPool}}({{labels.abilityType}}){{else}}{{labels.abilityType}}{{/if}}{{/if}}</h4>
+  </header>
+
+  {{#if system.descriptors.total.size}}
+  <ul class="property-list descriptors tags">
+    <h5>{{localize "PF1.DescriptorPlural"}}</h5>
+    {{#each system.descriptors.names}}<li class="property generic-tag">{{this}}</li>{{/each}}
+  </ul>
+  {{/if}}
+  {{#if activeClassifications}}
+  <ul class="property-list tags">
+    <h5>Classification</h5>
+    {{#each activeClassifications}}<li class="property generic-tag">{{label}}</li>{{/each}}
+  </ul>
+  {{/if}}
+  {{#if activeComponents}}
+  <ul class="property-list components tags">
+    <h5>{{localize "PF1.SpellComponents.Short"}}</h5>
+    {{#each activeComponents}}<li class="property generic-tag">{{label}}</li>{{/each}}
+  </ul>
+  {{#each activeComponents}}
+    {{#if description}}
+    <div class="descriptor wrap-value"><label>{{label}}</label><span class="value">{{description}}</span></div>
+    {{/if}}
+  {{/each}}
+  {{/if}}
+  <section class="properties">
+    {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs"}}
+  </section>
+  {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
+</section>

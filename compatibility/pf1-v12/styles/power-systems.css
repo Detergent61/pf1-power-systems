@@ -1,0 +1,97 @@
+.pf1.action-dialog :is(.pps-metamagic-fallback, .pps-metamagic-combined) { flex: 0 0 100%; min-width: 0; }
+.pf1.action-dialog .flags > label.checkbox:has(input:is([name="metamagic"], [name="pps.manaMetamagicEnabled"])) { order: 1; }
+.pf1.action-dialog .flags > :is(.metamagic-dropdown, .pps-metamagic-fallback) { order: 2; }
+.pps-metamagic-fallback > summary { cursor: pointer; }
+.pps-mana-metamagic .pps-metamagic-rows { max-height: 160px; overflow-y: auto; }
+.pf1 .pps-mana-metamagic .form-group { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 4px; min-height: 20px; margin: 0; }
+.pf1 .pps-mana-metamagic .form-fields { display: flex; justify-content: center; min-width: 0; }
+.pps-metamagic-payment { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-column: 1; grid-row: 1; gap: 4px; min-width: 0; }
+.pps-metamagic-sources { display: contents; }
+.pf1 .pps-mana-metamagic .pps-metamagic-payment label.checkbox { display: flex; justify-content: center; align-items: center; gap: 3px; min-width: 0; margin: 0; white-space: nowrap; }
+.pps-metamagic-payment input[type="radio"] { flex: 0 0 auto; width: auto; height: auto; margin: 0; }
+.pps-metamagic-known { white-space: nowrap; font-weight: normal; }
+.pps-mana-metamagic [hidden], .pps-metamagic-combined [hidden] { display: none !important; }
+.pps-metamagic-preview { border: 1px solid var(--color-border-light-tertiary, #888); border-radius: 4px; padding: 4px 8px; margin-bottom: 4px; font-size: var(--font-size-12); line-height: 1.25; }
+.pf1.action-dialog .nas-metamagic-info { padding: 4px 8px !important; margin-bottom: 4px !important; line-height: 1.25 !important; }
+.pf1.action-dialog :is(.nas-metamagic-feature-row, .pps-mana-metamagic [data-mana-feature-group]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)) !important; align-items: start !important; gap: 4px 8px; }
+.pps-mana-metamagic [data-mana-feature-group] > strong { grid-column: 1 / -1; }
+.pf1.action-dialog :is(.nas-metamagic-features, .pps-mana-metamagic [data-mana-feature-group]) label.checkbox { display: flex; align-items: flex-start; min-width: 0; max-width: 100%; white-space: normal !important; overflow-wrap: anywhere; line-height: 1.35; }
+.pf1.action-dialog :is(.nas-metamagic-features, .pps-mana-metamagic [data-mana-feature-group]) input[type="checkbox"] { flex: 0 0 auto; }
+.pf1.action-dialog .pps-iris-modifier[hidden] { display: none !important; }
+/* Match PF1's spell profile structure and leave the list itself scrollable. */
+.pf1.sheet.actor .pps-tab.spells { grid-template-columns: minmax(0, 1fr); grid-template-rows: min-content minmax(0, 1fr); }
+.pf1.sheet.actor .pps-tab .spellcasting-profile { display: flex; flex-flow: column nowrap; min-width: 0; min-height: 0; gap: var(--spacer-4); }
+.pf1.sheet.actor .pps-tab .spellcasting-profile > :not(.item-groups-list) { flex: 0 0 auto; }
+.pf1.sheet.actor .pps-tab .spellcasting-profile > .item-groups-list { min-height: 0; }
+.pf1.sheet.actor .pps-tab nav .item { cursor: default; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+.pf1.sheet.actor .pps-tab .summary > .pps-resource { flex: 1.5; min-width: 11em; }
+.pf1.sheet.actor .pps-tab .pps-points { gap: 0.35em; white-space: nowrap; }
+.pf1.sheet.actor .pps-tab .pps-points .text-box { width: auto; min-width: 2ch; }
+.pf1.sheet.actor .pps-tab .pps-points input.text-box { width: 3.8em; }
+.pf1.sheet.actor .pps-tab :is(.controls, [data-pps-action="power-level"]) { cursor: pointer; }
+.pf1.sheet.actor .pps-tab .pps-description { margin: 0; padding: 0 5px; max-height: 45%; overflow: hidden auto; overflow-wrap: anywhere; }
+.pf1.sheet.actor .pps-tab .pps-description > h4 { margin: 0.25em 0; }
+.pf1.sheet.actor .pps-tab .pps-abilities .pps-cost { flex: 0 0 48px; }
+.pf1.sheet.actor .pps-tab .pps-abilities .spell-uses { flex: 0 0 76px; }
+.pf1.sheet.actor .pps-tab .pps-abilities :is(.spell-components, .spell-school) { flex: 0 0 68px; }
+.pf1.sheet.actor .pps-tab .pps-abilities .spell-activation { flex: 0 0 96px; }
+.pf1.sheet.actor .pps-tab .pps-abilities .item-detail span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf1.item.pps-profile .sheet-header .details { min-width: 0; }
+.pf1.item.pps-profile .sheet-header h1.item-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf1.item.pps-profile .window-content > .info { flex: 0 0 auto; }
+.pf1.item.pps-profile .content { min-height: 0; }
+.pf1.item.pps-profile .content fieldset { margin: 0 0 0.5rem; min-width: 0; }
+.pf1.item.pps-profile .pps-rule-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 48px; gap: var(--spacer-4); align-items: center; }
+.pf1.item.pps-profile .pps-rule-row > :is(select, input) { width: 100%; min-width: 0; }
+.pf1.item.pps-profile .pps-rule-row > a { text-align: center; }
+.pf1.item.pps-profile .pps-rule-controls { display: flex; justify-content: space-around; }
+.pf1.item.pps-profile prose-mirror { min-height: 6em; }
+.pf1.item.pps-profile prose-mirror[open] { min-height: 15em; }
+.pf1.item.pps-ability .tab.details > * { flex: 0 0 auto; }
+.pf1.item.pps-ability .tab.details .form-fields { min-width: 0; }
+.pf1.item.pps-ability .tab.details .form-fields > :is(input, select, textarea) { min-width: 0; }
+.pf1.item.pps-ability .pps-ability-summary { overflow-wrap: anywhere; }
+.pf1.item.pps-ability .pps-prerequisites { flex: 1; width: 100%; min-height: 48px; font: inherit; resize: vertical; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pf1.item.pps-ability .pps-prerequisites-text { white-space: pre-wrap; }
+.pf1.item.pps-ability .pps-prerequisites-fields { align-items: flex-start; gap: 4px; }
+.pf1.item.pps-ability .pps-prerequisites-display { flex: 1; min-width: 0; min-height: 48px; max-height: 64px; overflow: auto; padding: 1px 3px; border: 1px solid var(--pf1-tan); background: var(--pf1-bg-dark-0); border-radius: 3px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pf1.item.pps-ability .pps-prerequisites-edit { flex: 0 0 16px; width: 16px; height: 26px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--pf1-control-color); font-size: var(--font-size-12); }
+.pf1.item.pps-ability .pps-prerequisites-fields > [hidden] { display: none; }
+.pf1.item.pps-ability .pps-equipment-link { display: flex; align-items: center; min-width: 0; height: 26px; gap: 3px; margin: 0; padding: 0 3px; border: 1px dashed var(--pf1-tan); background: var(--pf1-bg-dark-0); border-radius: 3px; }
+.pf1.item.pps-ability .pps-equipment-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf1.item.pps-ability .pps-equipment-remove { flex: 0 0 18px; text-align: center; color: var(--pf1-control-color); font-size: var(--font-size-12); }
+/* The settings app is itself the form. Only the list and selected pool scroll. */
+.pf1.pps-resource-settings { min-width: min(560px, 100vw); min-height: min(350px, 100vh); }
+.pf1.pps-resource-settings .window-content { overflow: hidden; }
+.pf1.pps-resource-settings .pps-resource-manager { flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.pps-resource-manager :is(.pps-resource-toolbar, .form-footer) { display: flex; gap: 6px; flex: none; }
+.pps-resource-manager :is(.pps-resource-toolbar, .form-footer) button { flex: 1; }
+.pps-resource-manager [data-resource-import] { display: none; }
+.pps-resource-manager .pps-resource-layout { flex: 1; display: grid; grid-template-columns: clamp(160px, 26%, 230px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 10px; min-height: 0; }
+.pps-resource-manager .pps-resource-layout > .hint { grid-column: 1 / -1; grid-row: 1; align-self: center; text-align: center; }
+.pps-resource-manager :is(.pps-resource-list, .pps-resource-body) { min-height: 0; min-width: 0; overflow: hidden auto; padding: 2px 5px 2px 2px; margin: 0; }
+.pps-resource-manager .pps-resource-list { list-style: none; }
+.pps-resource-list li { display: grid; grid-template-columns: minmax(0, 1fr) 22px 22px; align-items: center; border-radius: 4px; margin: 0 0 4px; background: var(--pf1-nav-item-bg, var(--pf1-nav-bg)); }
+.pps-resource-list li.active { background: var(--pf1-nav-active-bg); color: var(--pf1-nav-text); box-shadow: inset 0 0 0 1px var(--pf1-nav-border); }
+.pps-resource-list li button { margin: 0; padding: 0 6px; min-width: 0; background: transparent; border: 0; color: inherit; }
+.pps-resource-list button[data-action="selectPool"] { justify-content: flex-start; height: auto; min-height: 32px; text-align: left; }
+.pps-resource-list button span { white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+.pps-resource-list button i { font-size: var(--font-size-11); }
+.pps-resource-manager button.icon { width: 22px; height: 24px; padding: 0; background: none; border: 0; font-size: var(--font-size-12); }
+.pps-resource-manager button.icon:disabled { opacity: 0.3; }
+.pf1.pps-resource-settings .pps-resource-body > * { flex: none; min-width: 0; }
+.pps-resource-body .pps-pool-identity { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 8px; }
+.pps-pool-identity [data-action="pickImage"] { width: 56px; height: 56px; margin: 0; padding: 0; }
+.pps-pool-identity img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
+.pps-pool-identity .form-group + .form-group { margin-top: 4px; }
+.pps-pool-identity :is(.form-fields, file-picker, input) { min-width: 0; }
+.pps-resource-body .pps-preset-rule { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 22px; gap: var(--spacer-4); align-items: center; }
+.pps-resource-body .pps-preset-rule > :is(select, input) { width: 100%; min-width: 0; }
+.pps-resource-body prose-mirror { min-height: 4em; overflow-wrap: anywhere; }
+.pps-resource-body prose-mirror.inactive { flex: none; height: auto; }
+.pps-resource-body prose-mirror.inactive > .editor-content { position: static; height: auto; overflow: visible; padding-inline-end: 22px; }
+.pps-resource-body prose-mirror[open] { min-height: 15em; }
+.pps-resource-body .pps-default-power { display: grid; grid-template-columns: minmax(0, 1fr) 22px; align-items: center; gap: 4px; overflow-wrap: anywhere; }
+.pf1.action-dialog input.pps-cost-affordable[readonly] { font-weight: normal; color: inherit; opacity: 1; }
+.pf1.action-dialog .pps-variable-cost input[type="range"] { flex: 1; min-width: 0; }
+.pf1.action-dialog .pps-cost-value { flex: 0 0 auto; min-width: 2em; text-align: right; }

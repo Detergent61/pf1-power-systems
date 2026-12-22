@@ -1,0 +1,108 @@
+<form class="{{cssClass}} flexcol" autocomplete="off" data-tooltip-class="pf1">
+  <header class="sheet-header flexrow">
+    <img class="profile" src="{{item.img}}" data-edit="img" alt="{{item.name}}">
+    <div class="header-details flexrow">
+      <h1 class="item-name"><input name="name" type="text" value="{{item.name}}" placeholder="Power"></h1>
+      {{> "systems/pf1/templates/internal/content-source-view.hbs"}}
+      <ul class="summary"><li><label><input type="checkbox" name="system.disabled" {{checked system.disabled}}> Disabled</label></li></ul>
+    </div>
+  </header>
+  <section class="sidebar">
+    <header>
+      <h3 class="item-type">Power</h3>
+      <h4>{{labels.abilityTypeLong}} ({{labels.abilityType}})</h4>
+    </header>
+    {{> "systems/pf1/templates/items/parts/item-sidebar-inputs.hbs" isActivatable=true showInCombat=true}}
+    {{#if summary.classifications}}
+    <ul class="property-list tags"><h5>Classification</h5>
+      {{#each classifications}}{{#if selected}}<li class="property generic-tag">{{label}}</li>{{/if}}{{/each}}
+    </ul>
+    {{/if}}
+    {{#if system.descriptors.total.size}}
+    <ul class="property-list descriptors tags"><h5>{{localize "PF1.DescriptorPlural"}}</h5>
+      {{#each system.descriptors.names}}<li class="property generic-tag">{{this}}</li>{{/each}}
+    </ul>
+    {{/if}}
+    {{#if summary.components}}
+    <ul class="property-list tags"><h5>{{localize "PF1.Components"}}</h5>
+      {{#each components}}{{#if required}}<li class="property generic-tag" data-tooltip="{{description}}">{{label}}</li>{{/if}}{{/each}}
+    </ul>
+    {{/if}}
+    {{> "systems/pf1/templates/items/parts/item-sidebar-tags.hbs"}}
+  </section>
+  <nav class="sheet-navigation tabs" data-group="primary">
+    <a class="item" data-tab="description">Description</a>
+    <a class="item" data-tab="details">{{localize "PF1.Details"}}</a>
+    <a class="item" data-tab="changes">Changes</a>
+    <a class="item" data-tab="links">Links</a>
+    <a class="item" data-tab="advanced">Advanced</a>
+  </nav>
+  <section class="primary-body">
+    <div class="tab description" data-group="primary" data-tab="description">
+      {{{topDescription}}}
+      <h2>{{localize "PF1.Description"}}</h2>
+      {{editor descriptionHTML.identified target="system.description.value" button=_editorState.system.description.value engine="prosemirror" editable=@root.editable}}
+      {{> "systems/pf1/templates/items/parts/item-instructions.hbs"}}
+    </div>
+    <div class="tab details" data-group="primary" data-tab="details">
+      {{> "systems/pf1/templates/items/parts/item-actions.hbs" isSpell=true}}
+      {{> "systems/pf1/templates/items/parts/spell-descriptors.hbs"}}
+      <div class="form-group input-select pps-pool-definition-group">
+        <label>Power Pool</label>
+        <div class="form-fields">
+          <select name="system.powerPool" aria-label="Power Pool"><option value="">None</option>{{selectOptions powerPools selected=system.powerPool}}</select>
+          <input type="text" name="system.powerPoolVariant" value="{{system.powerPoolVariant}}" placeholder="Variant (optional)" aria-label="Pool variant">
+        </div>
+      </div>
+      <div class="form-group"><label>Technique</label><div class="form-fields"><input type="text" name="system.technique" value="{{system.technique}}" placeholder="Blood Style, Plane Expansion" data-tooltip="Separate multiple techniques with commas."></div></div>
+      <div class="form-group select"><label>Category</label><div class="form-fields"><select name="system.powerCategory">{{selectOptions powerCategories selected=system.powerCategory}}</select></div></div>
+      <div class="form-group"><label>Linked Equipment</label>
+        <div class="form-fields"><div class="pps-equipment-link">
+          {{#if linkedEquipment}}
+            {{#if linkedEquipment.missing}}<span class="pps-equipment-name">{{linkedEquipment.name}}</span>
+            {{else}}<a class="pps-equipment-name pps-equipment-open" data-tooltip="{{linkedEquipment.name}}">{{linkedEquipment.name}}</a>{{/if}}
+            {{#if editable}}<a class="pps-equipment-remove" role="button" aria-label="Remove linked equipment" data-tooltip="Remove link"><i class="fa-solid fa-link-slash" inert></i></a>{{/if}}
+          {{else}}<span class="pps-equipment-name">{{#if owned}}Drop equipment here{{else}}Add to a character to link equipment{{/if}}</span>{{/if}}
+        </div></div>
+      </div>
+      <div class="form-group select"><label>Awakening</label><div class="form-fields"><select name="system.awakening" {{disabled isCommonPower}}>{{selectOptions awakenings selected=system.awakening}}</select></div></div>
+      <div class="form-group pps-prerequisites-group"><label>Prerequisites</label><div class="form-fields pps-prerequisites-fields">
+        <div class="pps-prerequisites-display">{{{prerequisitesHTML}}}</div>
+        <textarea class="pps-prerequisites" name="system.prerequisites" rows="2" hidden>{{system.prerequisites}}</textarea>
+        {{#if editable}}<button type="button" class="pps-prerequisites-edit" aria-label="Edit prerequisites" aria-expanded="false" data-tooltip="PF1.Edit"><i class="fa-solid fa-edit" inert></i></button>{{/if}}
+      </div></div>
+      <div class="form-group select"><label>Type</label><div class="form-fields"><select name="system.abilityType">{{selectOptions abilityTypes selected=system.abilityType}}</select></div></div>
+      <div class="form-group"><label>Cost</label><div class="form-fields"><input type="text" name="system.uses.autoDeductChargesCost" value="{{powerCostFormula}}" class="formula" title="Enter a formula, a range such as 1 to 9, or alternatives such as 4 or 6."></div></div>
+      <h3 class="form-header">Uses</h3>
+      <div class="form-group stacked"><label class="checkbox"><input type="checkbox" name="system.cooldown.atWill" {{checked isAtWill}}> {{localize "PF1.SpellPrepAtWill"}}</label></div>
+      <div class="form-group"><label>Uses Left</label><div class="form-fields"><input type="number" name="system.cooldown.value" value="{{system.cooldown.value}}" min="0" max="{{system.cooldown.max}}" step="1" {{disabled isAtWill}}></div></div>
+      <div class="form-group"><label>Prepared Uses</label><div class="form-fields"><input type="number" name="system.cooldown.max" value="{{system.cooldown.max}}" min="0" step="1" {{disabled isAtWill}}></div></div>
+      <div class="form-group select"><label>Recovery</label><div class="form-fields"><select name="system.cooldown.per" {{disabled isAtWill}}>{{selectOptions cooldownPeriods selected=system.cooldown.per}}</select></div></div>
+      <h3 class="form-header">Classification</h3>
+      <div class="form-group stacked">
+        {{#each classifications}}<label class="checkbox"><input type="checkbox" name="pps.classifications.{{key}}" {{checked selected}}> {{label}}</label>{{/each}}
+      </div>
+      <h3 class="form-header">Components</h3>
+      <div class="spell-components form-group stacked">
+        {{#each components}}
+        <label class="checkbox"><input type="checkbox" name="system.components.{{key}}.required" {{checked required}}> {{label}}</label>
+        {{/each}}
+      </div>
+      {{#each components}}
+      {{#if required}}
+      <div class="form-group">
+        <label>{{label}}</label>
+        <div class="form-fields"><input type="text" name="system.components.{{key}}.description" value="{{description}}" placeholder="Optional requirement or description"></div>
+      </div>
+      {{/if}}
+      {{/each}}
+      <h3 class="form-header">{{localize "PF1.Advanced"}}</h3>
+      {{> "systems/pf1/templates/items/parts/item-tags.hbs"}}
+      {{> "systems/pf1/templates/items/parts/item-tag.hbs"}}
+      {{> "systems/pf1/templates/items/parts/item-class-link.hbs"}}
+    </div>
+    <div class="tab changes" data-group="primary" data-tab="changes">{{> "systems/pf1/templates/items/parts/item-changes.hbs"}}</div>
+    <div class="tab links" data-group="primary" data-tab="links">{{> "systems/pf1/templates/items/parts/item-links.hbs"}}</div>
+    <div class="tab advanced" data-group="primary" data-tab="advanced">{{> "systems/pf1/templates/items/parts/item-advanced.hbs"}}</div>
+  </section>
+</form>

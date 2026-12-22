@@ -1,0 +1,56 @@
+<form autocomplete="off">
+  <p>Click a pool name to expand its settings. Use the arrows to set the pool order, then Save Power Pools to apply. Drag Power items from the Items directory or a compendium into Default Powers.</p>
+  <div class="pps-resource-toolbar">
+    <button type="button" data-resource-action="alphabetize"><i class="fa-solid fa-arrow-down-a-z" inert></i> Sort A–Z</button>
+    <button type="button" data-resource-action="export"><i class="fa-solid fa-file-export" inert></i> Export</button>
+    <button type="button" data-resource-action="import"><i class="fa-solid fa-file-import" inert></i> Import</button>
+  </div>
+  <input type="file" accept=".json,application/json" data-resource-import aria-label="Import Power Pools file" hidden>
+  <div class="form-group">
+    <p class="notes">Import replaces these presets when you select Save Power Pools. Default Power sources must exist in the destination world; use shared module compendiums to transfer between worlds.</p>
+  </div>
+  <div class="pps-resource-entries">
+    {{#each resources}}
+    <details class="pps-resource-entry" data-resource-id="{{id}}" {{#if expanded}}open{{/if}}>
+      <summary class="form-header">
+        <span class="pps-pool-order">
+          <button type="button" data-resource-action="move-up" title="Move {{name}} up" aria-label="Move {{name}} up" {{#unless canMoveUp}}disabled{{/unless}}><i class="fa-solid fa-arrow-up" inert></i></button>
+          <button type="button" data-resource-action="move-down" title="Move {{name}} down" aria-label="Move {{name}} down" {{#unless canMoveDown}}disabled{{/unless}}><i class="fa-solid fa-arrow-down" inert></i></button>
+        </span>
+        {{name}}
+      </summary>
+      <div class="pps-resource-body">
+        <div class="form-group"><label>Name</label><div class="form-fields"><input type="text" data-field="name" value="{{name}}"></div></div>
+        <div class="form-group"><label class="checkbox"><input type="checkbox" data-field="showUniquePowers" {{checked showUniquePowers}}> Show Esoteric Powers by Default</label></div>
+        <div class="form-group"><label class="checkbox"><input type="checkbox" data-field="showEsotericPowers" {{checked showEsotericPowers}}> Show Exceptional Powers by Default</label></div>
+        <h3 class="form-header">Pool Defaults</h3>
+        <div class="form-group"><label>Maximum Pool</label><div class="form-fields"><input type="text" class="formula" data-field="maximum" value="{{maximum}}"></div></div>
+        {{#each ruleGroups}}
+        <div class="pps-preset-rules">
+          <h3 class="form-header">{{label}} <a data-resource-action="add-rule" data-kind="{{key}}" role="button" aria-label="Add default {{label}} rule" title="Add {{label}} rule"><i class="fa-solid fa-plus" inert></i></a></h3>
+          <div class="pps-preset-rule-heading"><label>{{label}}</label><label>{{label}} Rule</label><label>Amount</label><span></span></div>
+          {{#each rules}}
+          <div class="pps-preset-rule" data-kind="{{../key}}" data-rule-id="{{id}}">
+            <select data-resource-rule-field="timing" aria-label="Default {{../label}} timing">{{selectOptions @root.timings selected=timing}}</select>
+            <select data-resource-rule-field="operation" aria-label="Default {{../label}} rule">{{selectOptions @root.operations selected=operation}}</select>
+            <input type="text" class="formula" data-resource-rule-field="formula" value="{{formula}}" aria-label="Default {{../label}} amount">
+            <a data-resource-action="remove-rule" role="button" aria-label="Remove default {{../label}} rule" title="Remove {{../label}} rule"><i class="fa-solid fa-trash" inert></i></a>
+          </div>
+          {{else}}<p>No {{label}} rules.</p>{{/each}}
+        </div>
+        {{/each}}
+        <p class="notes">Defaults are copied when creating or switching pools. Characters can then edit their own settings.</p>
+        <label>Power Pool Description</label>
+        <div class="pps-preset-description">{{editor description target=descriptionPath button=true engine="prosemirror" collaborate=false editable=true}}</div>
+        <label>Default Powers</label>
+        {{#each powers}}<div class="pps-default-power" data-power-uuid="{{uuid}}"><a class="content-link" data-uuid="{{uuid}}"><i class="fa-solid fa-suitcase" inert></i> {{name}}</a><a data-resource-action="remove-power" role="button" aria-label="Remove {{name}}"><i class="fa-solid fa-times" inert></i></a></div>{{else}}<p>Drop powers here.</p>{{/each}}
+        <button type="button" data-resource-action="remove"><i class="fa-solid fa-trash" inert></i> Remove Power Pool</button>
+      </div>
+    </details>
+    {{else}}
+    <p class="notes">No Power Pool templates are configured. Add a Power Pool or import a settings file.</p>
+    {{/each}}
+  </div>
+  <button type="button" data-resource-action="add"><i class="fa-solid fa-plus" inert></i> Add Power Pool</button>
+  <button type="submit"><i class="fa-solid fa-save" inert></i> Save Power Pools</button>
+</form>

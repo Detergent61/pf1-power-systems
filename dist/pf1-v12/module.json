@@ -1,0 +1,54 @@
+{
+  "id": "pf1-power-systems",
+  "title": "PF1 Powers",
+  "description": "Custom personal resource pools and powers using native Pathfinder 1e actions.",
+  "version": "1.0.0-alpha.6",
+  "authors": [
+    {
+      "name": "mattp"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14.371",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf1",
+        "type": "system",
+        "compatibility": {
+          "minimum": "12.0",
+          "verified": "12.1",
+          "maximum": "12.999.999"
+        }
+      }
+    ]
+  },
+  "documentTypes": {
+    "Item": {
+      "ability": {
+        "htmlFields": [
+          "description.value",
+          "description.instructions",
+          "actions.description",
+          "description.summary"
+        ]
+      }
+    }
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/power-systems.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
+}
