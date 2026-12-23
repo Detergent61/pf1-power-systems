@@ -1,6 +1,6 @@
 # PF1 Powers — PF1 v12 distribution
 
-Version **1.0.0-alpha.6**, for **Pathfinder 1e 12.x** and **Foundry VTT 14.371**.
+Version **1.0.6**, for **Pathfinder 1e 12.x** and **Foundry VTT 14.371**.
 
 This distribution has no required module dependencies. `oloringal-pf1` supplies optional campaign content. Existing world presets and assignments are retained. New worlds begin with an empty preset collection.
 

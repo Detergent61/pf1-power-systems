@@ -2,7 +2,7 @@
   "id": "pf1-power-systems",
   "title": "PF1 Powers",
   "description": "Custom personal resource pools and powers using native Pathfinder 1e actions.",
-  "version": "1.0.0-alpha.6",
+  "version": "1.0.6",
   "authors": [
     {
       "name": "mattp"
