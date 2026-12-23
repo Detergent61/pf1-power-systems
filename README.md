@@ -29,6 +29,41 @@ Power formulas can reference the pool’s prepared data. Linked equipment and op
 
 ---
 
+> The following usage reference describes the PF1 v12 release. For PF1 v11, see the [earlier documentation](docs/previous-readme.md).
+
+## Setting Up and Using Powers
+
+1. Open **Configure Power Pools** in the module settings. Add a pool, set its defaults and recovery rules, and optionally drag in default Power items. Save the pools.
+2. On a character or NPC sheet, enable **Show Powers Tab** in Settings. In Edit mode, create a Power Pool or open its Power Profile to choose a pool, ability, formulas, categories and recovery rules.
+3. Create or drag Powers onto the actor. In Play mode, use the Powers tab to search, roll Power Level, activate powers and adjust points or uses.
+
+Pool presets can be exported and imported as JSON. Imported settings replace the editor's pool presets when saved. If a default Power's compendium is temporarily unavailable, the link is retained; enable its source and use **Grant Missing Powers** in the Power Profile when it is available.
+
+Pools support custom names, variants, maximum formulas and descriptions. Their Reset and Generation rules each have a timing, an **Add**, **Set** or **Expend** operation and an amount formula. Timings include the start or end of a turn, start of a round, beginning or end of combat, and daily rest. Matching Reset rules run before Generation rules; points remain between zero and the pool maximum. New worlds start with no preset collection, so add or import one first.
+
+Powers are item documents with Exoteric, Esoteric and Exceptional categories. They can use pool points and, when configured, their own limited-use counter and recovery period; at-will Powers retain their point cost. The sheet supports PF1 actions, targeting, saves, components, classifications and descriptions. Powers can be stored in item compendiums, browsed, dragged onto actors and placed in the Quickbar or Combat tab. An owned Power can link to equipment on the same actor and use its prepared equipment properties. Equipment actions can be configured to spend item charges or pool points.
+
+Optional mana metamagic integrates with a compatible Nevela's Automation Suite: an enabled Power with the `metamagicMastery` identifier and a Mana pool enables mana-paid metamagic choices. The v12 adapter's compatibility depends on the NAS version; see the [PF1 v12 guide](compatibility/pf1-v12/README.md).
+
+### Power roll data
+
+Use the `@powers` namespace in supported PF1 formulas:
+
+| Reference | Value |
+| --- | --- |
+| `@powers.value` | Current available points |
+| `@powers.max` | Calculated maximum points |
+| `@powers.dc` | Calculated power saving throw DC |
+| `@powers.abilityMod` | Selected Power Ability modifier |
+| `@powers.level` | Hit Dice used for Power Level |
+| `@powers.pointsSpent` | Selected base cost for a variable-cost use |
+| `@powers.extraSpent` | Points spent above that use's minimum |
+| `@powers.isNaturalKi`, `@powers.isResonance`, `@powers.isChrysos`, `@powers.isPsi`, `@powers.isMana`, `@powers.isCombatStamina`, `@powers.isCustom` | Resource identity indicators: 1 when matching, otherwise 0 |
+
+For example, a maximum formula can use `@abilities.con.mod + @powers.abilityMod`. Per-use spending values apply to the current use; they do not change the saved Power item. See the [full documentation](docs/previous-readme.md) for pool generation, resets and variable costs.
+
+---
+
 ## Installation
 
 - **PF1 v12:** version 1.0.6, source in [`compatibility/pf1-v12/`](compatibility/pf1-v12/).
