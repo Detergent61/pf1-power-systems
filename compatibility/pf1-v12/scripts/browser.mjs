@@ -43,6 +43,7 @@ export function createPowerBrowser() {
   filters.push(native.filters.common.PackFilter);
   return class PowerBrowser extends native.CompendiumBrowser {
     static typeName = 'Powers';
+    static icon = 'fa-solid fa-bolt';
     static filterClasses = filters;
 
     initialize() {
